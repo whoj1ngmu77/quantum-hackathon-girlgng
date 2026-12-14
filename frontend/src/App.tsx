@@ -7,6 +7,7 @@ import { GuidedLabPage } from "./pages/GuidedLabPage";
 import { HomePage } from "./pages/HomePage";
 import { LessonDetailPage } from "./pages/LessonDetailPage";
 import { LessonsIndexPage } from "./pages/LessonsIndexPage";
+import { OptimizerPage } from "./pages/OptimizerPage";
 import { PlaygroundPage } from "./pages/PlaygroundPage";
 import { QuizzesPage } from "./pages/QuizzesPage";
 
@@ -17,6 +18,7 @@ export function App() {
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<HomePage />} />
+            <Route path="/optimizer" element={<OptimizerPage />} />
             <Route path="/lessons" element={<LessonsIndexPage />} />
             <Route path="/lessons/:slug" element={<LessonDetailPage />} />
             <Route path="/flashcards" element={<FlashcardsPage />} />

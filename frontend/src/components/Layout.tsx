@@ -3,6 +3,7 @@ import { NavLink, Outlet } from "react-router-dom";
 import {
   Atom,
   BookOpen,
+  Box,
   Cpu,
   FlaskConical,
   HelpCircle,
@@ -17,6 +18,7 @@ import { useAcademy } from "../context/AcademyContext";
 
 const NAV_ITEMS = [
   { to: "/", label: "Academy Home", icon: Home, end: true },
+  { to: "/optimizer", label: "3D Asset Optimizer", icon: Box, end: false },
   { to: "/lessons", label: "10 Lessons", icon: BookOpen, end: false },
   { to: "/flashcards", label: "Flashcards", icon: Layers, end: false },
   { to: "/quizzes", label: "Quizzes", icon: HelpCircle, end: false },

@@ -31,10 +31,12 @@ async function handleJsonResponse<T>(res: Response): Promise<T> {
   return parsed as T;
 }
 
+const QAOA_API_BASE = (import.meta.env.VITE_QAOA_API_URL || "").replace(/\/+$/, "");
+
 export async function fetchProblemBundle(
   params?: Pick<RunQaoaRequest, "loads" | "penalty_weight" | "balance_weight" | "reps">
 ): Promise<ProblemBundle> {
-  const res = await fetch("/api/problem", {
+  const res = await fetch(`${QAOA_API_BASE}/api/problem`, {
     method: params ? "POST" : "GET",
     headers: params ? { "Content-Type": "application/json" } : undefined,
     body: params ? JSON.stringify(params) : undefined,
@@ -43,7 +45,7 @@ export async function fetchProblemBundle(
 }
 
 export async function runQaoaSimulation(params: RunQaoaRequest): Promise<QaoaRunPayload> {
-  const res = await fetch("/api/run-qaoa", {
+  const res = await fetch(`${QAOA_API_BASE}/api/run-qaoa`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(params),

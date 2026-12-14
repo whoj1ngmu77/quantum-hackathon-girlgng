@@ -74,6 +74,11 @@ export function HomePage() {
             <FlaskConical size={17} />
             <span>Open Guided Aer Lab</span>
           </Link>
+
+          <Link to="/optimizer" className="btn btn-ghost">
+            <Layers size={17} />
+            <span>Open 3D Asset Optimizer</span>
+          </Link>
         </div>
       </section>
 
