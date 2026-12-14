@@ -4,13 +4,13 @@ import ModelViewer from "./components/ModelViewer";
 import ResultsPanel from "./components/ResultsPanel";
 import "./App.css";
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:3001";
 
 export default function App() {
   const [selectedFile, setSelectedFile] = useState(null);
   const [localUrl, setLocalUrl] = useState("");
   const [compression, setCompression] = useState("meshopt");
-  const [textureFormat, setTextureFormat] = useState("webp");
+  const [maxTextureSize, setMaxTextureSize] = useState(2048);
   const [isProcessing, setIsProcessing] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
   const [error, setError] = useState("");
@@ -52,7 +52,7 @@ export default function App() {
     const formData = new FormData();
     formData.append("file", selectedFile);
     formData.append("compression", compression);
-    formData.append("texture_format", textureFormat);
+    formData.append("maxTextureSize", String(maxTextureSize || 2048));
 
     try {
       const resp = await fetch(`${API_BASE}/api/assets/process`, {
@@ -61,12 +61,12 @@ export default function App() {
       });
       const data = await resp.json();
       if (!resp.ok) {
-        throw new Error(data.detail || `Server returned HTTP ${resp.status}`);
+        throw new Error(data.error || `Server returned HTTP ${resp.status}`);
       }
       setResult(data);
       setActiveView("optimised");
       setStatusMessage(
-        `Done! Reduced by ${data.reduction_percent}% (${data.storage_mode}).`
+        `Done! Reduced by ${data.reduction_pct}% (${data.storage}).`
       );
     } catch (err) {
       const msg = err?.message || "Failed to process model.";
@@ -74,7 +74,7 @@ export default function App() {
       setBackendOffline(isNetworkErr);
       setError(
         isNetworkErr
-          ? `Cannot reach backend at ${API_BASE}. Start FastAPI on port 8000, or use the offline UI preview below.`
+          ? `Cannot reach backend at ${API_BASE}. Start Member 2 backend on port 3001, or use the offline UI preview below.`
           : msg
       );
       setStatusMessage("");
@@ -87,20 +87,27 @@ export default function App() {
     if (!selectedFile) return;
     const estOptimised = Math.round(selectedFile.size * 0.42);
     setResult({
+      id: "mock-demo-001",
       isDemoMock: true,
-      filename: selectedFile.name,
-      original_bytes: selectedFile.size,
-      optimised_bytes: estOptimised,
-      reduction_percent: 58.0,
-      processing_time_ms: 420,
-      inspection: {
-        before: { triangle_count: 15452, vertex_count: 14556, texture_count: 5 },
-        after: { triangle_count: 15452, vertex_count: 14556, texture_count: 5 },
+      original: {
+        url: localUrl,
+        bytes: selectedFile.size,
+        triangles: 15452,
+        vertices: 14556,
+        textures: 5,
       },
-      original_url: localUrl,
-      optimised_url: localUrl,
-      storage_mode: "demo_mock",
-      limitation: "Offline preview only — start backend/main.py for real glTF-Transform output.",
+      optimized: {
+        url: localUrl,
+        bytes: estOptimised,
+        triangles: 15452,
+        vertices: 14556,
+        textures: 5,
+      },
+      reduction_pct: 58.0,
+      processing_ms: 420,
+      compression,
+      storage: "local",
+      warnings: ["MOCK RESPONSE FOR FRONTEND PROTOTYPING (backend offline)"],
     });
     setActiveView("optimised");
     setError("");
@@ -115,9 +122,9 @@ export default function App() {
   );
 
   const viewerUrl =
-    activeView === "optimised" && result?.optimised_url
-      ? result.optimised_url
-      : localUrl || result?.original_url || "";
+    activeView === "optimised" && result?.optimized?.url
+      ? result.optimized.url
+      : localUrl || result?.original?.url || "";
 
   const viewerLabel = selectedFile
     ? `${activeView === "optimised" && result ? "Optimised" : "Original"}: ${selectedFile.name}`
@@ -139,8 +146,8 @@ export default function App() {
             onFileSelect={handleFileSelect}
             compression={compression}
             onCompressionChange={setCompression}
-            textureFormat={textureFormat}
-            onTextureFormatChange={setTextureFormat}
+            maxTextureSize={maxTextureSize}
+            onMaxTextureSizeChange={setMaxTextureSize}
             onProcess={handleProcess}
             isProcessing={isProcessing}
             statusMessage={statusMessage}
