@@ -1,0 +1,3069 @@
+{
+  "schema_version": "1.0.0",
+  "module": "twinlite_qaoa",
+  "generated_at_utc": "2026-12-14T06:29:55.166541+00:00",
+  "notes": "Ideal local Qiskit Aer simulation of QAOA vs exact classical brute force for 3 cloud-processing jobs on 2 workers. Intended as a hybrid workflow demonstration, not a demonstration of quantum advantage.",
+  "problem": {
+    "num_jobs": 3,
+    "num_workers": 2,
+    "num_variables": 6,
+    "job_names": [
+      "job_1",
+      "job_2",
+      "job_3"
+    ],
+    "worker_names": [
+      "worker_1",
+      "worker_2"
+    ],
+    "job_loads": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "penalty_weight": 10.0,
+    "balance_weight": 1.0,
+    "variable_names": [
+      "job_1_on_worker_1",
+      "job_1_on_worker_2",
+      "job_2_on_worker_1",
+      "job_2_on_worker_2",
+      "job_3_on_worker_1",
+      "job_3_on_worker_2"
+    ]
+  },
+  "qubo": {
+    "num_variables": 6,
+    "variable_names": [
+      "job_1_on_worker_1",
+      "job_1_on_worker_2",
+      "job_2_on_worker_1",
+      "job_2_on_worker_2",
+      "job_3_on_worker_1",
+      "job_3_on_worker_2"
+    ],
+    "offset": 30.0,
+    "linear": [
+      -9.0,
+      -9.0,
+      -9.0,
+      -9.0,
+      -9.0,
+      -9.0
+    ],
+    "quadratic": {
+      "0,1": 18.0,
+      "0,2": 2.0,
+      "0,3": -2.0,
+      "0,4": 2.0,
+      "0,5": -2.0,
+      "1,2": -2.0,
+      "1,3": 2.0,
+      "1,4": -2.0,
+      "1,5": 2.0,
+      "2,3": 18.0,
+      "2,4": 2.0,
+      "2,5": -2.0,
+      "3,4": -2.0,
+      "3,5": 2.0,
+      "4,5": 18.0
+    },
+    "matrix": [
+      [
+        -9.0,
+        9.0,
+        1.0,
+        -1.0,
+        1.0,
+        -1.0
+      ],
+      [
+        9.0,
+        -9.0,
+        -1.0,
+        1.0,
+        -1.0,
+        1.0
+      ],
+      [
+        1.0,
+        -1.0,
+        -9.0,
+        9.0,
+        1.0,
+        -1.0
+      ],
+      [
+        -1.0,
+        1.0,
+        9.0,
+        -9.0,
+        -1.0,
+        1.0
+      ],
+      [
+        1.0,
+        -1.0,
+        1.0,
+        -1.0,
+        -9.0,
+        9.0
+      ],
+      [
+        -1.0,
+        1.0,
+        -1.0,
+        1.0,
+        9.0,
+        -9.0
+      ]
+    ]
+  },
+  "ising": {
+    "num_qubits": 6,
+    "constant_offset": 16.5,
+    "local_fields": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "couplings": {
+      "0,1": 4.5,
+      "0,2": 0.5,
+      "0,3": -0.5,
+      "0,4": 0.5,
+      "0,5": -0.5,
+      "1,2": -0.5,
+      "1,3": 0.5,
+      "1,4": -0.5,
+      "1,5": 0.5,
+      "2,3": 4.5,
+      "2,4": 0.5,
+      "2,5": -0.5,
+      "3,4": -0.5,
+      "3,5": 0.5,
+      "4,5": 4.5
+    }
+  },
+  "classical": {
+    "method": "exact_brute_force",
+    "total_states": 64,
+    "feasible_states_count": 8,
+    "infeasible_states_count": 56,
+    "optimal_cost": 1.0,
+    "optimal_imbalance": 1.0,
+    "optimal_schedules_count": 6,
+    "optimal_bitstrings_qiskit": [
+      "011010",
+      "100110",
+      "010110",
+      "101001",
+      "011001",
+      "100101"
+    ],
+    "optimal_bitstrings_logical": [
+      "010110",
+      "011001",
+      "011010",
+      "100101",
+      "100110",
+      "101001"
+    ],
+    "representative_schedule": {
+      "qiskit_bitstring": "011010",
+      "logical_bitstring": "010110",
+      "is_feasible": true,
+      "job_to_worker": {
+        "job_1": "worker_2",
+        "job_2": "worker_2",
+        "job_3": "worker_1"
+      },
+      "worker_to_jobs": {
+        "worker_1": [
+          "job_3"
+        ],
+        "worker_2": [
+          "job_1",
+          "job_2"
+        ]
+      },
+      "worker_loads": {
+        "worker_1": 1.0,
+        "worker_2": 2.0
+      },
+      "workload_imbalance": 1.0,
+      "qubo_cost": 1.0,
+      "violations": []
+    },
+    "optimal_schedules": [
+      {
+        "qiskit_bitstring": "011010",
+        "logical_bitstring": "010110",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": "worker_2",
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_2"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 1.0,
+        "violations": []
+      },
+      {
+        "qiskit_bitstring": "100110",
+        "logical_bitstring": "011001",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": "worker_1",
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 1.0,
+        "violations": []
+      },
+      {
+        "qiskit_bitstring": "010110",
+        "logical_bitstring": "011010",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": "worker_1",
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 1.0,
+        "violations": []
+      },
+      {
+        "qiskit_bitstring": "101001",
+        "logical_bitstring": "100101",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": "worker_2",
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1"
+          ],
+          "worker_2": [
+            "job_2",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 1.0,
+        "violations": []
+      },
+      {
+        "qiskit_bitstring": "011001",
+        "logical_bitstring": "100110",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": "worker_2",
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_2"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 1.0,
+        "violations": []
+      },
+      {
+        "qiskit_bitstring": "100101",
+        "logical_bitstring": "101001",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": "worker_1",
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_2"
+          ],
+          "worker_2": [
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 1.0,
+        "violations": []
+      }
+    ],
+    "runtime_seconds": 0.003150500007905066
+  },
+  "qaoa": {
+    "reps": 1,
+    "num_qubits": 6,
+    "circuit_depth": 12,
+    "circuit_gate_counts": {
+      "rzz": 15,
+      "h": 6,
+      "rx": 6,
+      "measure": 6,
+      "barrier": 2
+    },
+    "optimal_gamma": [
+      0.7993375434157155
+    ],
+    "optimal_beta": [
+      1.0114914084485254
+    ],
+    "optimized_expected_cost": 7.5693359375,
+    "optimizer": {
+      "method": "COBYLA",
+      "success": true,
+      "message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "num_function_evals": 25
+    },
+    "optimization_history": [
+      {
+        "evaluation": 1,
+        "gamma": [
+          0.3
+        ],
+        "beta": [
+          0.6
+        ],
+        "expected_cost": 16.6748046875
+      },
+      {
+        "evaluation": 2,
+        "gamma": [
+          0.7
+        ],
+        "beta": [
+          0.6
+        ],
+        "expected_cost": 12.7548828125
+      },
+      {
+        "evaluation": 3,
+        "gamma": [
+          0.7
+        ],
+        "beta": [
+          1.0
+        ],
+        "expected_cost": 10.48828125
+      },
+      {
+        "evaluation": 4,
+        "gamma": [
+          1.046278745799886
+        ],
+        "beta": [
+          1.2002274461887232
+        ],
+        "expected_cost": 13.9814453125
+      },
+      {
+        "evaluation": 5,
+        "gamma": [
+          0.5158679176482084
+        ],
+        "beta": [
+          1.0780728906137913
+        ],
+        "expected_cost": 19.0654296875
+      },
+      {
+        "evaluation": 6,
+        "gamma": [
+          0.7993375434157155
+        ],
+        "beta": [
+          1.0114914084485254
+        ],
+        "expected_cost": 7.5693359375
+      },
+      {
+        "evaluation": 7,
+        "gamma": [
+          0.8974472912879926
+        ],
+        "beta": [
+          1.030842826289041
+        ],
+        "expected_cost": 11.05078125
+      },
+      {
+        "evaluation": 8,
+        "gamma": [
+          0.7954672598476124
+        ],
+        "beta": [
+          1.0311133580229808
+        ],
+        "expected_cost": 7.6357421875
+      },
+      {
+        "evaluation": 9,
+        "gamma": [
+          0.7610058084945243
+        ],
+        "beta": [
+          1.0000599563127934
+        ],
+        "expected_cost": 7.75
+      },
+      {
+        "evaluation": 10,
+        "gamma": [
+          0.8360982993392776
+        ],
+        "beta": [
+          0.9957228693935497
+        ],
+        "expected_cost": 8.640625
+      },
+      {
+        "evaluation": 11,
+        "gamma": [
+          0.7954720175234411
+        ],
+        "beta": [
+          1.0311142958399404
+        ],
+        "expected_cost": 7.6357421875
+      },
+      {
+        "evaluation": 12,
+        "gamma": [
+          0.8042432652635693
+        ],
+        "beta": [
+          1.012457789921594
+        ],
+        "expected_cost": 7.7138671875
+      },
+      {
+        "evaluation": 13,
+        "gamma": [
+          0.7898107482961624
+        ],
+        "beta": [
+          1.0084516428736727
+        ],
+        "expected_cost": 7.638671875
+      },
+      {
+        "evaluation": 14,
+        "gamma": [
+          0.799945496530686
+        ],
+        "beta": [
+          1.0095860494246147
+        ],
+        "expected_cost": 7.583984375
+      },
+      {
+        "evaluation": 15,
+        "gamma": [
+          0.8010743210199742
+        ],
+        "beta": [
+          1.0150946852285334
+        ],
+        "expected_cost": 7.6474609375
+      },
+      {
+        "evaluation": 16,
+        "gamma": [
+          0.7953612588710856
+        ],
+        "beta": [
+          1.0110564817648915
+        ],
+        "expected_cost": 7.6171875
+      },
+      {
+        "evaluation": 17,
+        "gamma": [
+          0.8002660818775624
+        ],
+        "beta": [
+          1.009720020200605
+        ],
+        "expected_cost": 7.6064453125
+      },
+      {
+        "evaluation": 18,
+        "gamma": [
+          0.7997803904776957
+        ],
+        "beta": [
+          1.011723543063987
+        ],
+        "expected_cost": 7.599609375
+      },
+      {
+        "evaluation": 19,
+        "gamma": [
+          0.7983546889723524
+        ],
+        "beta": [
+          1.0113070253062337
+        ],
+        "expected_cost": 7.5849609375
+      },
+      {
+        "evaluation": 20,
+        "gamma": [
+          0.7995768103601721
+        ],
+        "beta": [
+          1.0120768581297879
+        ],
+        "expected_cost": 7.5751953125
+      },
+      {
+        "evaluation": 21,
+        "gamma": [
+          0.799801002476926
+        ],
+        "beta": [
+          1.0110610531318602
+        ],
+        "expected_cost": 7.603515625
+      },
+      {
+        "evaluation": 22,
+        "gamma": [
+          0.7990302179325725
+        ],
+        "beta": [
+          1.011565913800084
+        ],
+        "expected_cost": 7.5908203125
+      },
+      {
+        "evaluation": 23,
+        "gamma": [
+          0.7993189170778259
+        ],
+        "beta": [
+          1.0114145770777396
+        ],
+        "expected_cost": 7.5693359375
+      },
+      {
+        "evaluation": 24,
+        "gamma": [
+          0.7994912061572871
+        ],
+        "beta": [
+          1.011454155772746
+        ],
+        "expected_cost": 7.5771484375
+      },
+      {
+        "evaluation": 25,
+        "gamma": [
+          0.7992403585647412
+        ],
+        "beta": [
+          1.011514969109405
+        ],
+        "expected_cost": 7.58203125
+      }
+    ],
+    "final_shots": 4096,
+    "sampled_mean_cost": 8.4072265625,
+    "measurement_counts": {
+      "011010": 429,
+      "011101": 28,
+      "110010": 4,
+      "000101": 23,
+      "101110": 14,
+      "001111": 85,
+      "111010": 16,
+      "100110": 404,
+      "001010": 15,
+      "100001": 19,
+      "111111": 75,
+      "000001": 4,
+      "110110": 16,
+      "101010": 169,
+      "010110": 426,
+      "010011": 5,
+      "011001": 436,
+      "000111": 3,
+      "110000": 92,
+      "010101": 192,
+      "001110": 3,
+      "111011": 8,
+      "100101": 388,
+      "111101": 2,
+      "100011": 3,
+      "001100": 84,
+      "111110": 2,
+      "100010": 23,
+      "001011": 5,
+      "110111": 2,
+      "000000": 107,
+      "101001": 412,
+      "010010": 14,
+      "101000": 15,
+      "001001": 18,
+      "110100": 4,
+      "101100": 3,
+      "000011": 84,
+      "001101": 5,
+      "100100": 14,
+      "111100": 86,
+      "000100": 4,
+      "110011": 100,
+      "101101": 20,
+      "010100": 30,
+      "000010": 2,
+      "101011": 21,
+      "110101": 22,
+      "010111": 19,
+      "011110": 13,
+      "100111": 16,
+      "111001": 16,
+      "101111": 4,
+      "000110": 11,
+      "110001": 6,
+      "001000": 6,
+      "010001": 18,
+      "011011": 13,
+      "011000": 17,
+      "100000": 4,
+      "011100": 4,
+      "011111": 3,
+      "010000": 9,
+      "111000": 1
+    },
+    "decoded_measurements": [
+      {
+        "qiskit_bitstring": "011001",
+        "logical_bitstring": "100110",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": "worker_2",
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_2"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 1.0,
+        "violations": [],
+        "shots": 436,
+        "probability": 0.1064453125
+      },
+      {
+        "qiskit_bitstring": "011010",
+        "logical_bitstring": "010110",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": "worker_2",
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_2"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 1.0,
+        "violations": [],
+        "shots": 429,
+        "probability": 0.104736328125
+      },
+      {
+        "qiskit_bitstring": "010110",
+        "logical_bitstring": "011010",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": "worker_1",
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 1.0,
+        "violations": [],
+        "shots": 426,
+        "probability": 0.10400390625
+      },
+      {
+        "qiskit_bitstring": "101001",
+        "logical_bitstring": "100101",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": "worker_2",
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1"
+          ],
+          "worker_2": [
+            "job_2",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 1.0,
+        "violations": [],
+        "shots": 412,
+        "probability": 0.1005859375
+      },
+      {
+        "qiskit_bitstring": "100110",
+        "logical_bitstring": "011001",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": "worker_1",
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 1.0,
+        "violations": [],
+        "shots": 404,
+        "probability": 0.0986328125
+      },
+      {
+        "qiskit_bitstring": "100101",
+        "logical_bitstring": "101001",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": "worker_1",
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_2"
+          ],
+          "worker_2": [
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 1.0,
+        "violations": [],
+        "shots": 388,
+        "probability": 0.0947265625
+      },
+      {
+        "qiskit_bitstring": "010101",
+        "logical_bitstring": "101010",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": "worker_1",
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_2",
+            "job_3"
+          ],
+          "worker_2": []
+        },
+        "worker_loads": {
+          "worker_1": 3.0,
+          "worker_2": 0.0
+        },
+        "workload_imbalance": 3.0,
+        "qubo_cost": 9.0,
+        "violations": [],
+        "shots": 192,
+        "probability": 0.046875
+      },
+      {
+        "qiskit_bitstring": "101010",
+        "logical_bitstring": "010101",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": "worker_2",
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [],
+          "worker_2": [
+            "job_1",
+            "job_2",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 0.0,
+          "worker_2": 3.0
+        },
+        "workload_imbalance": 3.0,
+        "qubo_cost": 9.0,
+        "violations": [],
+        "shots": 169,
+        "probability": 0.041259765625
+      },
+      {
+        "qiskit_bitstring": "000000",
+        "logical_bitstring": "000000",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": null,
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [],
+          "worker_2": []
+        },
+        "worker_loads": {
+          "worker_1": 0.0,
+          "worker_2": 0.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 30.0,
+        "violations": [
+          "job_1: unassigned",
+          "job_2: unassigned",
+          "job_3: unassigned"
+        ],
+        "shots": 107,
+        "probability": 0.026123046875
+      },
+      {
+        "qiskit_bitstring": "110011",
+        "logical_bitstring": "110011",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": null,
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 30.0,
+        "violations": [
+          "job_1: assigned to multiple workers (worker_1, worker_2)",
+          "job_2: unassigned",
+          "job_3: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 100,
+        "probability": 0.0244140625
+      },
+      {
+        "qiskit_bitstring": "110000",
+        "logical_bitstring": "000011",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": null,
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_3"
+          ],
+          "worker_2": [
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 30.0,
+        "violations": [
+          "job_1: unassigned",
+          "job_2: unassigned",
+          "job_3: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 92,
+        "probability": 0.0224609375
+      },
+      {
+        "qiskit_bitstring": "111100",
+        "logical_bitstring": "001111",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": null,
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_2",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 30.0,
+        "violations": [
+          "job_1: unassigned",
+          "job_2: assigned to multiple workers (worker_1, worker_2)",
+          "job_3: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 86,
+        "probability": 0.02099609375
+      },
+      {
+        "qiskit_bitstring": "001111",
+        "logical_bitstring": "111100",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": null,
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_2"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_2"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 30.0,
+        "violations": [
+          "job_1: assigned to multiple workers (worker_1, worker_2)",
+          "job_2: assigned to multiple workers (worker_1, worker_2)",
+          "job_3: unassigned"
+        ],
+        "shots": 85,
+        "probability": 0.020751953125
+      },
+      {
+        "qiskit_bitstring": "000011",
+        "logical_bitstring": "110000",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": null,
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1"
+          ],
+          "worker_2": [
+            "job_1"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 30.0,
+        "violations": [
+          "job_1: assigned to multiple workers (worker_1, worker_2)",
+          "job_2: unassigned",
+          "job_3: unassigned"
+        ],
+        "shots": 84,
+        "probability": 0.0205078125
+      },
+      {
+        "qiskit_bitstring": "001100",
+        "logical_bitstring": "001100",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": null,
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2"
+          ],
+          "worker_2": [
+            "job_2"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 30.0,
+        "violations": [
+          "job_1: unassigned",
+          "job_2: assigned to multiple workers (worker_1, worker_2)",
+          "job_3: unassigned"
+        ],
+        "shots": 84,
+        "probability": 0.0205078125
+      },
+      {
+        "qiskit_bitstring": "111111",
+        "logical_bitstring": "111111",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": null,
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_2",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_2",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 3.0,
+          "worker_2": 3.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 30.0,
+        "violations": [
+          "job_1: assigned to multiple workers (worker_1, worker_2)",
+          "job_2: assigned to multiple workers (worker_1, worker_2)",
+          "job_3: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 75,
+        "probability": 0.018310546875
+      },
+      {
+        "qiskit_bitstring": "010100",
+        "logical_bitstring": "001010",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": "worker_1",
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2",
+            "job_3"
+          ],
+          "worker_2": []
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 0.0
+        },
+        "workload_imbalance": 2.0,
+        "qubo_cost": 14.0,
+        "violations": [
+          "job_1: unassigned"
+        ],
+        "shots": 30,
+        "probability": 0.00732421875
+      },
+      {
+        "qiskit_bitstring": "011101",
+        "logical_bitstring": "101110",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": null,
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_2",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_2"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 3.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 2.0,
+        "qubo_cost": 14.0,
+        "violations": [
+          "job_2: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 28,
+        "probability": 0.0068359375
+      },
+      {
+        "qiskit_bitstring": "000101",
+        "logical_bitstring": "101000",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": "worker_1",
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_2"
+          ],
+          "worker_2": []
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 0.0
+        },
+        "workload_imbalance": 2.0,
+        "qubo_cost": 14.0,
+        "violations": [
+          "job_3: unassigned"
+        ],
+        "shots": 23,
+        "probability": 0.005615234375
+      },
+      {
+        "qiskit_bitstring": "100010",
+        "logical_bitstring": "010001",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": null,
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [],
+          "worker_2": [
+            "job_1",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 0.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 2.0,
+        "qubo_cost": 14.0,
+        "violations": [
+          "job_2: unassigned"
+        ],
+        "shots": 23,
+        "probability": 0.005615234375
+      },
+      {
+        "qiskit_bitstring": "110101",
+        "logical_bitstring": "101011",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": "worker_1",
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_2",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 3.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 2.0,
+        "qubo_cost": 14.0,
+        "violations": [
+          "job_3: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 22,
+        "probability": 0.00537109375
+      },
+      {
+        "qiskit_bitstring": "101011",
+        "logical_bitstring": "110101",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": "worker_2",
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_2",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 3.0
+        },
+        "workload_imbalance": 2.0,
+        "qubo_cost": 14.0,
+        "violations": [
+          "job_1: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 21,
+        "probability": 0.005126953125
+      },
+      {
+        "qiskit_bitstring": "101101",
+        "logical_bitstring": "101101",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": null,
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_2"
+          ],
+          "worker_2": [
+            "job_2",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 10.0,
+        "violations": [
+          "job_2: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 20,
+        "probability": 0.0048828125
+      },
+      {
+        "qiskit_bitstring": "100001",
+        "logical_bitstring": "100001",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": null,
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1"
+          ],
+          "worker_2": [
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 10.0,
+        "violations": [
+          "job_2: unassigned"
+        ],
+        "shots": 19,
+        "probability": 0.004638671875
+      },
+      {
+        "qiskit_bitstring": "010111",
+        "logical_bitstring": "111010",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": "worker_1",
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_2",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 3.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 2.0,
+        "qubo_cost": 14.0,
+        "violations": [
+          "job_1: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 19,
+        "probability": 0.004638671875
+      },
+      {
+        "qiskit_bitstring": "001001",
+        "logical_bitstring": "100100",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": "worker_2",
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1"
+          ],
+          "worker_2": [
+            "job_2"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 10.0,
+        "violations": [
+          "job_3: unassigned"
+        ],
+        "shots": 18,
+        "probability": 0.00439453125
+      },
+      {
+        "qiskit_bitstring": "010001",
+        "logical_bitstring": "100010",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": null,
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_3"
+          ],
+          "worker_2": []
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 0.0
+        },
+        "workload_imbalance": 2.0,
+        "qubo_cost": 14.0,
+        "violations": [
+          "job_2: unassigned"
+        ],
+        "shots": 18,
+        "probability": 0.00439453125
+      },
+      {
+        "qiskit_bitstring": "011000",
+        "logical_bitstring": "000110",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": "worker_2",
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_3"
+          ],
+          "worker_2": [
+            "job_2"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 10.0,
+        "violations": [
+          "job_1: unassigned"
+        ],
+        "shots": 17,
+        "probability": 0.004150390625
+      },
+      {
+        "qiskit_bitstring": "100111",
+        "logical_bitstring": "111001",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": "worker_1",
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_2"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 10.0,
+        "violations": [
+          "job_1: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 16,
+        "probability": 0.00390625
+      },
+      {
+        "qiskit_bitstring": "110110",
+        "logical_bitstring": "011011",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": "worker_1",
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 10.0,
+        "violations": [
+          "job_3: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 16,
+        "probability": 0.00390625
+      },
+      {
+        "qiskit_bitstring": "111001",
+        "logical_bitstring": "100111",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": "worker_2",
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_2",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 10.0,
+        "violations": [
+          "job_3: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 16,
+        "probability": 0.00390625
+      },
+      {
+        "qiskit_bitstring": "111010",
+        "logical_bitstring": "010111",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": "worker_2",
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_2",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 3.0
+        },
+        "workload_imbalance": 2.0,
+        "qubo_cost": 14.0,
+        "violations": [
+          "job_3: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 16,
+        "probability": 0.00390625
+      },
+      {
+        "qiskit_bitstring": "001010",
+        "logical_bitstring": "010100",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": "worker_2",
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [],
+          "worker_2": [
+            "job_1",
+            "job_2"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 0.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 2.0,
+        "qubo_cost": 14.0,
+        "violations": [
+          "job_3: unassigned"
+        ],
+        "shots": 15,
+        "probability": 0.003662109375
+      },
+      {
+        "qiskit_bitstring": "101000",
+        "logical_bitstring": "000101",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": "worker_2",
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [],
+          "worker_2": [
+            "job_2",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 0.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 2.0,
+        "qubo_cost": 14.0,
+        "violations": [
+          "job_1: unassigned"
+        ],
+        "shots": 15,
+        "probability": 0.003662109375
+      },
+      {
+        "qiskit_bitstring": "010010",
+        "logical_bitstring": "010010",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": null,
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 10.0,
+        "violations": [
+          "job_2: unassigned"
+        ],
+        "shots": 14,
+        "probability": 0.00341796875
+      },
+      {
+        "qiskit_bitstring": "100100",
+        "logical_bitstring": "001001",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": "worker_1",
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2"
+          ],
+          "worker_2": [
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 10.0,
+        "violations": [
+          "job_1: unassigned"
+        ],
+        "shots": 14,
+        "probability": 0.00341796875
+      },
+      {
+        "qiskit_bitstring": "101110",
+        "logical_bitstring": "011101",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": null,
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_2",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 3.0
+        },
+        "workload_imbalance": 2.0,
+        "qubo_cost": 14.0,
+        "violations": [
+          "job_2: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 14,
+        "probability": 0.00341796875
+      },
+      {
+        "qiskit_bitstring": "011011",
+        "logical_bitstring": "110110",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": "worker_2",
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_2"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 10.0,
+        "violations": [
+          "job_1: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 13,
+        "probability": 0.003173828125
+      },
+      {
+        "qiskit_bitstring": "011110",
+        "logical_bitstring": "011110",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": null,
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_2"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 10.0,
+        "violations": [
+          "job_2: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 13,
+        "probability": 0.003173828125
+      },
+      {
+        "qiskit_bitstring": "000110",
+        "logical_bitstring": "011000",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": "worker_1",
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2"
+          ],
+          "worker_2": [
+            "job_1"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 10.0,
+        "violations": [
+          "job_3: unassigned"
+        ],
+        "shots": 11,
+        "probability": 0.002685546875
+      },
+      {
+        "qiskit_bitstring": "010000",
+        "logical_bitstring": "000010",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": null,
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_3"
+          ],
+          "worker_2": []
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 0.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_1: unassigned",
+          "job_2: unassigned"
+        ],
+        "shots": 9,
+        "probability": 0.002197265625
+      },
+      {
+        "qiskit_bitstring": "111011",
+        "logical_bitstring": "110111",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": "worker_2",
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_2",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 3.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_1: assigned to multiple workers (worker_1, worker_2)",
+          "job_3: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 8,
+        "probability": 0.001953125
+      },
+      {
+        "qiskit_bitstring": "001000",
+        "logical_bitstring": "000100",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": "worker_2",
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [],
+          "worker_2": [
+            "job_2"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 0.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_1: unassigned",
+          "job_3: unassigned"
+        ],
+        "shots": 6,
+        "probability": 0.00146484375
+      },
+      {
+        "qiskit_bitstring": "110001",
+        "logical_bitstring": "100011",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": null,
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_2: unassigned",
+          "job_3: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 6,
+        "probability": 0.00146484375
+      },
+      {
+        "qiskit_bitstring": "001011",
+        "logical_bitstring": "110100",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": "worker_2",
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_2"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_1: assigned to multiple workers (worker_1, worker_2)",
+          "job_3: unassigned"
+        ],
+        "shots": 5,
+        "probability": 0.001220703125
+      },
+      {
+        "qiskit_bitstring": "001101",
+        "logical_bitstring": "101100",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": null,
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_2"
+          ],
+          "worker_2": [
+            "job_2"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_2: assigned to multiple workers (worker_1, worker_2)",
+          "job_3: unassigned"
+        ],
+        "shots": 5,
+        "probability": 0.001220703125
+      },
+      {
+        "qiskit_bitstring": "010011",
+        "logical_bitstring": "110010",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": null,
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_1: assigned to multiple workers (worker_1, worker_2)",
+          "job_2: unassigned"
+        ],
+        "shots": 5,
+        "probability": 0.001220703125
+      },
+      {
+        "qiskit_bitstring": "000001",
+        "logical_bitstring": "100000",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": null,
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1"
+          ],
+          "worker_2": []
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 0.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_2: unassigned",
+          "job_3: unassigned"
+        ],
+        "shots": 4,
+        "probability": 0.0009765625
+      },
+      {
+        "qiskit_bitstring": "000100",
+        "logical_bitstring": "001000",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": "worker_1",
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2"
+          ],
+          "worker_2": []
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 0.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_1: unassigned",
+          "job_3: unassigned"
+        ],
+        "shots": 4,
+        "probability": 0.0009765625
+      },
+      {
+        "qiskit_bitstring": "011100",
+        "logical_bitstring": "001110",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": null,
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_2"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_1: unassigned",
+          "job_2: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 4,
+        "probability": 0.0009765625
+      },
+      {
+        "qiskit_bitstring": "100000",
+        "logical_bitstring": "000001",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": null,
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [],
+          "worker_2": [
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 0.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_1: unassigned",
+          "job_2: unassigned"
+        ],
+        "shots": 4,
+        "probability": 0.0009765625
+      },
+      {
+        "qiskit_bitstring": "101111",
+        "logical_bitstring": "111101",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": null,
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_2"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_2",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 3.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_1: assigned to multiple workers (worker_1, worker_2)",
+          "job_2: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 4,
+        "probability": 0.0009765625
+      },
+      {
+        "qiskit_bitstring": "110010",
+        "logical_bitstring": "010011",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": null,
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_2: unassigned",
+          "job_3: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 4,
+        "probability": 0.0009765625
+      },
+      {
+        "qiskit_bitstring": "110100",
+        "logical_bitstring": "001011",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": "worker_1",
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_1: unassigned",
+          "job_3: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 4,
+        "probability": 0.0009765625
+      },
+      {
+        "qiskit_bitstring": "000111",
+        "logical_bitstring": "111000",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": "worker_1",
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_2"
+          ],
+          "worker_2": [
+            "job_1"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_1: assigned to multiple workers (worker_1, worker_2)",
+          "job_3: unassigned"
+        ],
+        "shots": 3,
+        "probability": 0.000732421875
+      },
+      {
+        "qiskit_bitstring": "001110",
+        "logical_bitstring": "011100",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": null,
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_2"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_2: assigned to multiple workers (worker_1, worker_2)",
+          "job_3: unassigned"
+        ],
+        "shots": 3,
+        "probability": 0.000732421875
+      },
+      {
+        "qiskit_bitstring": "011111",
+        "logical_bitstring": "111110",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": null,
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_2",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_2"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 3.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_1: assigned to multiple workers (worker_1, worker_2)",
+          "job_2: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 3,
+        "probability": 0.000732421875
+      },
+      {
+        "qiskit_bitstring": "100011",
+        "logical_bitstring": "110001",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": null,
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_1: assigned to multiple workers (worker_1, worker_2)",
+          "job_2: unassigned"
+        ],
+        "shots": 3,
+        "probability": 0.000732421875
+      },
+      {
+        "qiskit_bitstring": "101100",
+        "logical_bitstring": "001101",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": null,
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2"
+          ],
+          "worker_2": [
+            "job_2",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_1: unassigned",
+          "job_2: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 3,
+        "probability": 0.000732421875
+      },
+      {
+        "qiskit_bitstring": "000010",
+        "logical_bitstring": "010000",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": null,
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [],
+          "worker_2": [
+            "job_1"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 0.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_2: unassigned",
+          "job_3: unassigned"
+        ],
+        "shots": 2,
+        "probability": 0.00048828125
+      },
+      {
+        "qiskit_bitstring": "110111",
+        "logical_bitstring": "111011",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": "worker_1",
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_2",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 3.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_1: assigned to multiple workers (worker_1, worker_2)",
+          "job_3: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 2,
+        "probability": 0.00048828125
+      },
+      {
+        "qiskit_bitstring": "111101",
+        "logical_bitstring": "101111",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": null,
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_2",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_2",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 3.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_2: assigned to multiple workers (worker_1, worker_2)",
+          "job_3: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 2,
+        "probability": 0.00048828125
+      },
+      {
+        "qiskit_bitstring": "111110",
+        "logical_bitstring": "011111",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": null,
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_2",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 3.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_2: assigned to multiple workers (worker_1, worker_2)",
+          "job_3: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 2,
+        "probability": 0.00048828125
+      },
+      {
+        "qiskit_bitstring": "111000",
+        "logical_bitstring": "000111",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": "worker_2",
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_3"
+          ],
+          "worker_2": [
+            "job_2",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 21.0,
+        "violations": [
+          "job_1: unassigned",
+          "job_3: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 1,
+        "probability": 0.000244140625
+      }
+    ],
+    "optimization_runtime_seconds": 0.3183852999936789,
+    "sampling_runtime_seconds": 0.015508200041949749,
+    "top_decoded_measurements": [
+      {
+        "qiskit_bitstring": "011001",
+        "logical_bitstring": "100110",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": "worker_2",
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_2"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 1.0,
+        "violations": [],
+        "shots": 436,
+        "probability": 0.1064453125
+      },
+      {
+        "qiskit_bitstring": "011010",
+        "logical_bitstring": "010110",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": "worker_2",
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_2"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 1.0,
+        "violations": [],
+        "shots": 429,
+        "probability": 0.104736328125
+      },
+      {
+        "qiskit_bitstring": "010110",
+        "logical_bitstring": "011010",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": "worker_1",
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 1.0,
+        "violations": [],
+        "shots": 426,
+        "probability": 0.10400390625
+      },
+      {
+        "qiskit_bitstring": "101001",
+        "logical_bitstring": "100101",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": "worker_2",
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1"
+          ],
+          "worker_2": [
+            "job_2",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 1.0,
+        "violations": [],
+        "shots": 412,
+        "probability": 0.1005859375
+      },
+      {
+        "qiskit_bitstring": "100110",
+        "logical_bitstring": "011001",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": "worker_1",
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 1.0,
+        "violations": [],
+        "shots": 404,
+        "probability": 0.0986328125
+      },
+      {
+        "qiskit_bitstring": "100101",
+        "logical_bitstring": "101001",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": "worker_1",
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_2"
+          ],
+          "worker_2": [
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 1.0,
+        "qubo_cost": 1.0,
+        "violations": [],
+        "shots": 388,
+        "probability": 0.0947265625
+      },
+      {
+        "qiskit_bitstring": "010101",
+        "logical_bitstring": "101010",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_1",
+          "job_2": "worker_1",
+          "job_3": "worker_1"
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_2",
+            "job_3"
+          ],
+          "worker_2": []
+        },
+        "worker_loads": {
+          "worker_1": 3.0,
+          "worker_2": 0.0
+        },
+        "workload_imbalance": 3.0,
+        "qubo_cost": 9.0,
+        "violations": [],
+        "shots": 192,
+        "probability": 0.046875
+      },
+      {
+        "qiskit_bitstring": "101010",
+        "logical_bitstring": "010101",
+        "is_feasible": true,
+        "job_to_worker": {
+          "job_1": "worker_2",
+          "job_2": "worker_2",
+          "job_3": "worker_2"
+        },
+        "worker_to_jobs": {
+          "worker_1": [],
+          "worker_2": [
+            "job_1",
+            "job_2",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 0.0,
+          "worker_2": 3.0
+        },
+        "workload_imbalance": 3.0,
+        "qubo_cost": 9.0,
+        "violations": [],
+        "shots": 169,
+        "probability": 0.041259765625
+      },
+      {
+        "qiskit_bitstring": "000000",
+        "logical_bitstring": "000000",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": null,
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [],
+          "worker_2": []
+        },
+        "worker_loads": {
+          "worker_1": 0.0,
+          "worker_2": 0.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 30.0,
+        "violations": [
+          "job_1: unassigned",
+          "job_2: unassigned",
+          "job_3: unassigned"
+        ],
+        "shots": 107,
+        "probability": 0.026123046875
+      },
+      {
+        "qiskit_bitstring": "110011",
+        "logical_bitstring": "110011",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": null,
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_1",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_1",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 30.0,
+        "violations": [
+          "job_1: assigned to multiple workers (worker_1, worker_2)",
+          "job_2: unassigned",
+          "job_3: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 100,
+        "probability": 0.0244140625
+      },
+      {
+        "qiskit_bitstring": "110000",
+        "logical_bitstring": "000011",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": null,
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_3"
+          ],
+          "worker_2": [
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 1.0,
+          "worker_2": 1.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 30.0,
+        "violations": [
+          "job_1: unassigned",
+          "job_2: unassigned",
+          "job_3: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 92,
+        "probability": 0.0224609375
+      },
+      {
+        "qiskit_bitstring": "111100",
+        "logical_bitstring": "001111",
+        "is_feasible": false,
+        "job_to_worker": {
+          "job_1": null,
+          "job_2": null,
+          "job_3": null
+        },
+        "worker_to_jobs": {
+          "worker_1": [
+            "job_2",
+            "job_3"
+          ],
+          "worker_2": [
+            "job_2",
+            "job_3"
+          ]
+        },
+        "worker_loads": {
+          "worker_1": 2.0,
+          "worker_2": 2.0
+        },
+        "workload_imbalance": 0.0,
+        "qubo_cost": 30.0,
+        "violations": [
+          "job_1: unassigned",
+          "job_2: assigned to multiple workers (worker_1, worker_2)",
+          "job_3: assigned to multiple workers (worker_1, worker_2)"
+        ],
+        "shots": 86,
+        "probability": 0.02099609375
+      }
+    ]
+  },
+  "comparison": {
+    "total_shots": 4096,
+    "feasible_shots": 2856,
+    "infeasible_shots": 1240,
+    "feasibility_rate": 0.697265625,
+    "infeasibility_rate": 0.302734375,
+    "optimal_sample_shots": 2495,
+    "optimal_sample_probability": 0.609130859375,
+    "classical_optimal_cost": 1.0,
+    "classical_optimal_imbalance": 1.0,
+    "best_valid_qaoa_cost": 1.0,
+    "best_valid_qaoa_imbalance": 1.0,
+    "best_valid_qaoa_schedule": {
+      "qiskit_bitstring": "011001",
+      "logical_bitstring": "100110",
+      "is_feasible": true,
+      "job_to_worker": {
+        "job_1": "worker_1",
+        "job_2": "worker_2",
+        "job_3": "worker_1"
+      },
+      "worker_to_jobs": {
+        "worker_1": [
+          "job_1",
+          "job_3"
+        ],
+        "worker_2": [
+          "job_2"
+        ]
+      },
+      "worker_loads": {
+        "worker_1": 2.0,
+        "worker_2": 1.0
+      },
+      "workload_imbalance": 1.0,
+      "qubo_cost": 1.0,
+      "violations": [],
+      "shots": 436,
+      "probability": 0.1064453125
+    },
+    "most_frequent_qaoa_schedule": {
+      "qiskit_bitstring": "011001",
+      "logical_bitstring": "100110",
+      "is_feasible": true,
+      "job_to_worker": {
+        "job_1": "worker_1",
+        "job_2": "worker_2",
+        "job_3": "worker_1"
+      },
+      "worker_to_jobs": {
+        "worker_1": [
+          "job_1",
+          "job_3"
+        ],
+        "worker_2": [
+          "job_2"
+        ]
+      },
+      "worker_loads": {
+        "worker_1": 2.0,
+        "worker_2": 1.0
+      },
+      "workload_imbalance": 1.0,
+      "qubo_cost": 1.0,
+      "violations": [],
+      "shots": 436,
+      "probability": 0.1064453125
+    },
+    "most_frequent_is_feasible": true,
+    "most_frequent_is_optimal": true,
+    "sampled_mean_cost": 8.4072265625,
+    "sampled_valid_mean_cost": 2.011204481792717,
+    "optimality_gap": {
+      "best_valid_absolute_gap": 0.0,
+      "best_valid_relative_gap": 0.0,
+      "mean_cost_absolute_gap": 7.4072265625,
+      "mean_valid_cost_absolute_gap": 1.011204481792717,
+      "mean_valid_cost_relative_gap": 1.011204481792717
+    },
+    "classical_optima_discovered_count": 6,
+    "classical_optima_total_count": 6,
+    "all_classical_optima_sampled": true
+  }
+}
