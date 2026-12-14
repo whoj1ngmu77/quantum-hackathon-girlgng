@@ -11,6 +11,9 @@ const ASSET_API_BASE = (
   "https://twinlite-backend.onrender.com"
 ).replace(/\/+$/, "");
 
+const DEMO_GLB_URL =
+  "https://lckymlgkoabksjhtmmns.supabase.co/storage/v1/object/public/twinlite-assets/2bf726cb-bd46-47ee-8ad6-efe46ad0e895/original.glb";
+
 interface AssetStats {
   url: string;
   bytes: number;
@@ -211,12 +214,35 @@ export function OptimizerPage() {
     original: null,
     optimised: null,
   });
+  const [loadingDemo, setLoadingDemo] = useState(false);
+
+  useEffect(() => {
+    fetch(`${ASSET_API_BASE}/api/health`).catch(() => {});
+  }, []);
 
   useEffect(() => {
     return () => {
       if (localUrl) URL.revokeObjectURL(localUrl);
     };
   }, [localUrl]);
+
+  const handleLoadDemo = async () => {
+    setLoadingDemo(true);
+    setError("");
+    setStatusMessage("Loading AntiqueCamera.glb demo model...");
+    try {
+      const resp = await fetch(DEMO_GLB_URL);
+      if (!resp.ok) throw new Error(`Demo fetch failed (HTTP ${resp.status})`);
+      const blob = await resp.blob();
+      const demoFile = new File([blob], "AntiqueCamera.glb", { type: "model/gltf-binary" });
+      handleFile(demoFile);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to load demo model.");
+      setStatusMessage("");
+    } finally {
+      setLoadingDemo(false);
+    }
+  };
 
   const handleFile = (file?: File | null) => {
     if (!file) return;
@@ -341,6 +367,15 @@ export function OptimizerPage() {
               {selectedFile ? `${selectedFile.name} (${formatBytes(selectedFile.size)})` : "or drag and drop here"}
             </div>
           </div>
+
+          <button
+            type="button"
+            className="btn btn-ghost"
+            onClick={handleLoadDemo}
+            disabled={isProcessing || loadingDemo}
+          >
+            {loadingDemo ? "Loading AntiqueCamera.glb..." : "Load Demo Model (AntiqueCamera.glb)"}
+          </button>
 
           <label style={{ display: "flex", flexDirection: "column", gap: "0.35rem", fontSize: "0.86rem" }}>
             <span>Geometry Compression</span>
