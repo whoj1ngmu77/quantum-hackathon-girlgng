@@ -92,6 +92,11 @@ Response `200 OK`:
 ### `GET /api/assets/:id`
 - Returns the stored `meta.json` object (same schema as `POST /api/assets/process`) for a past run, or `404` `{ "error": "..." }`.
 
+### `POST /api/assets/components` (Quantum Lab Real Byte Costs)
+- **Content-Type:** `multipart/form-data`
+- **Fields:** `file` (required `.glb`), `lowTextureSize` (optional integer, default `512`), `simplifyRatio` (optional `(0, 1]`, default `0.5`)
+- **Response `200 OK`:** Returns `total_bytes`, `component_count`, `processing_ms`, `warnings`, and `components[]` ordered by mesh index (`0..N-1`) with real measured `name`, `triangles`, `geometry_bytes`, `texture_bytes`, `high_detail_bytes`, `low_triangles`, `low_geometry_bytes`, `low_texture_bytes`, and `low_detail_bytes`.
+
 ### Error Responses (`4xx` / `5xx`)
 All errors return JSON:
 ```json
