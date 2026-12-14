@@ -1,122 +1,80 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+﻿import { useEffect, useState } from "react";
+import UploadPanel from "./components/UploadPanel";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [localUrl, setLocalUrl] = useState("");
+  const [compression, setCompression] = useState("meshopt");
+  const [textureFormat, setTextureFormat] = useState("webp");
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [statusMessage, setStatusMessage] = useState("");
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    return () => {
+      if (localUrl) URL.revokeObjectURL(localUrl);
+    };
+  }, [localUrl]);
+
+  const handleFileSelect = (file, validationError) => {
+    if (validationError) {
+      setError(validationError);
+      return;
+    }
+    if (localUrl) URL.revokeObjectURL(localUrl);
+    setSelectedFile(file);
+    setLocalUrl(file ? URL.createObjectURL(file) : "");
+    setError("");
+    setStatusMessage(file ? `Loaded "${file.name}" locally. Ready to process.` : "");
+  };
+
+  const handleProcess = () => {
+    if (!selectedFile) return;
+    setIsProcessing(true);
+    setError("");
+    setStatusMessage(
+      `Prepared "${selectedFile.name}" (${compression}, ${textureFormat}). Backend connection will be wired in Step 4.`
+    );
+    setIsProcessing(false);
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
+    <div className="app-shell">
+      <header className="app-header">
         <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
+          <span className="badge">TwinLite • Track 5</span>
+          <h1>Cloud-Ready 3D Asset Optimisation</h1>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+      </header>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+      <main className="main-grid">
+        <div className="left-col">
+          <UploadPanel
+            selectedFile={selectedFile}
+            onFileSelect={handleFileSelect}
+            compression={compression}
+            onCompressionChange={setCompression}
+            textureFormat={textureFormat}
+            onTextureFormatChange={setTextureFormat}
+            onProcess={handleProcess}
+            isProcessing={isProcessing}
+            statusMessage={statusMessage}
+            error={error}
+          />
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        <div className="right-col">
+          <section className="card viewer-placeholder">
+            <h2>2. 3D Model Viewer</h2>
+            <p className="muted">
+              {localUrl
+                ? `Model ready for Three.js preview: ${selectedFile?.name}`
+                : "Upload a .glb/.gltf file to preview it here (Three.js viewer coming in Step 3)."}
+            </p>
+          </section>
+        </div>
+      </main>
+    </div>
+  );
 }
-
-export default App
