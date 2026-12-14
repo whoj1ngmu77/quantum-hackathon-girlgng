@@ -4,13 +4,15 @@ import ModelViewer from "./components/ModelViewer";
 import ResultsPanel from "./components/ResultsPanel";
 import "./App.css";
 
-const API_BASE = import.meta.env.VITE_API_URL || "http://localhost:8000";
+const API_BASE = (
+  import.meta.env.VITE_API_URL || "https://twinlite-backend.onrender.com"
+).replace(/\/+$/, "");
 
 export default function App() {
   const [selectedFile, setSelectedFile] = useState(null);
   const [localUrl, setLocalUrl] = useState("");
   const [compression, setCompression] = useState("meshopt");
-  const [textureFormat, setTextureFormat] = useState("webp");
+  const [maxTextureSize, setMaxTextureSize] = useState("2048");
   const [isProcessing, setIsProcessing] = useState(false);
   const [statusMessage, setStatusMessage] = useState("");
   const [error, setError] = useState("");
@@ -47,12 +49,14 @@ export default function App() {
     setIsProcessing(true);
     setError("");
     setBackendOffline(false);
-    setStatusMessage("Uploading and running glTF-Transform pipeline...");
+    setStatusMessage(
+      "Uploading and running glTF-Transform pipeline (Render free tier may take ~30s on cold start)..."
+    );
 
     const formData = new FormData();
     formData.append("file", selectedFile);
     formData.append("compression", compression);
-    formData.append("texture_format", textureFormat);
+    formData.append("maxTextureSize", maxTextureSize);
 
     try {
       const resp = await fetch(`${API_BASE}/api/assets/process`, {
@@ -61,20 +65,21 @@ export default function App() {
       });
       const data = await resp.json();
       if (!resp.ok) {
-        throw new Error(data.detail || `Server returned HTTP ${resp.status}`);
+        throw new Error(data.error || `Server returned HTTP ${resp.status}`);
       }
       setResult(data);
       setActiveView("optimised");
       setStatusMessage(
-        `Done! Reduced by ${data.reduction_percent}% (${data.storage_mode}).`
+        `Done! Reduced by ${data.reduction_pct}% (${data.storage}).`
       );
     } catch (err) {
       const msg = err?.message || "Failed to process model.";
-      const isNetworkErr = msg.includes("Failed to fetch") || msg.includes("NetworkError");
+      const isNetworkErr =
+        msg.includes("Failed to fetch") || msg.includes("NetworkError");
       setBackendOffline(isNetworkErr);
       setError(
         isNetworkErr
-          ? `Cannot reach backend at ${API_BASE}. Start FastAPI on port 8000, or use the offline UI preview below.`
+          ? `Cannot reach backend at ${API_BASE}. Wait ~30s for Render cold start or check CORS.`
           : msg
       );
       setStatusMessage("");
@@ -87,20 +92,29 @@ export default function App() {
     if (!selectedFile) return;
     const estOptimised = Math.round(selectedFile.size * 0.42);
     setResult({
+      id: "offline-preview",
       isDemoMock: true,
-      filename: selectedFile.name,
-      original_bytes: selectedFile.size,
-      optimised_bytes: estOptimised,
-      reduction_percent: 58.0,
-      processing_time_ms: 420,
-      inspection: {
-        before: { triangle_count: 15452, vertex_count: 14556, texture_count: 5 },
-        after: { triangle_count: 15452, vertex_count: 14556, texture_count: 5 },
+      original: {
+        url: localUrl,
+        bytes: selectedFile.size,
+        triangles: 0,
+        vertices: 0,
+        textures: 0,
       },
-      original_url: localUrl,
-      optimised_url: localUrl,
-      storage_mode: "demo_mock",
-      limitation: "Offline preview only — start backend/main.py for real glTF-Transform output.",
+      optimized: {
+        url: localUrl,
+        bytes: estOptimised,
+        triangles: 0,
+        vertices: 0,
+        textures: 0,
+      },
+      reduction_pct: 58.0,
+      processing_ms: 0,
+      compression,
+      storage: "offline_preview",
+      warnings: [
+        "Offline preview only — connect to backend for real glTF-Transform measurements.",
+      ],
     });
     setActiveView("optimised");
     setError("");
@@ -115,9 +129,9 @@ export default function App() {
   );
 
   const viewerUrl =
-    activeView === "optimised" && result?.optimised_url
-      ? result.optimised_url
-      : localUrl || result?.original_url || "";
+    activeView === "optimised" && result?.optimized?.url
+      ? result.optimized.url
+      : localUrl || result?.original?.url || "";
 
   const viewerLabel = selectedFile
     ? `${activeView === "optimised" && result ? "Optimised" : "Original"}: ${selectedFile.name}`
@@ -139,8 +153,8 @@ export default function App() {
             onFileSelect={handleFileSelect}
             compression={compression}
             onCompressionChange={setCompression}
-            textureFormat={textureFormat}
-            onTextureFormatChange={setTextureFormat}
+            maxTextureSize={maxTextureSize}
+            onMaxTextureSizeChange={setMaxTextureSize}
             onProcess={handleProcess}
             isProcessing={isProcessing}
             statusMessage={statusMessage}

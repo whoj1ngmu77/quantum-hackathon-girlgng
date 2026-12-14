@@ -12,8 +12,8 @@ export default function UploadPanel({
   onFileSelect,
   compression,
   onCompressionChange,
-  textureFormat,
-  onTextureFormatChange,
+  maxTextureSize,
+  onMaxTextureSizeChange,
   onProcess,
   isProcessing,
   statusMessage,
@@ -26,8 +26,8 @@ export default function UploadPanel({
     const file = files?.[0];
     if (!file) return;
     const lower = file.name.toLowerCase();
-    if (!lower.endsWith(".glb") && !lower.endsWith(".gltf")) {
-      onFileSelect(null, "Please select a valid .glb or .gltf file.");
+    if (!lower.endsWith(".glb")) {
+      onFileSelect(null, "Please select a valid .glb file.");
       return;
     }
     onFileSelect(file, null);
@@ -37,7 +37,7 @@ export default function UploadPanel({
     <section className="card">
       <h2>1. Upload &amp; Optimise 3D Asset</h2>
       <p className="muted">
-        Select an industrial GLB/GLTF model to inspect geometry, compress it, and upload it to cloud storage.
+        Select a .glb model (up to 50 MB) to inspect geometry, compress textures/meshes, and store it in Supabase.
       </p>
 
       <div
@@ -57,18 +57,18 @@ export default function UploadPanel({
         <input
           ref={inputRef}
           type="file"
-          accept=".glb,.gltf"
+          accept=".glb"
           hidden
           onChange={(e) => handleFiles(e.target.files)}
         />
-        <span className="browse-pill">Choose .glb / .gltf File</span>
+        <span className="browse-pill">Choose .glb File</span>
         {selectedFile ? (
           <div>
             <strong>{selectedFile.name}</strong>
             <div className="muted">Original size: {formatBytes(selectedFile.size)}</div>
           </div>
         ) : (
-          <div className="muted">or drag and drop a model file here</div>
+          <div className="muted">or drag and drop a .glb file here</div>
         )}
       </div>
 
@@ -80,21 +80,21 @@ export default function UploadPanel({
             onChange={(e) => onCompressionChange(e.target.value)}
             disabled={isProcessing}
           >
-            <option value="meshopt">Meshopt (fast decode)</option>
+            <option value="meshopt">Meshopt (default, fast decode)</option>
             <option value="draco">Draco (smaller geometry)</option>
-            <option value="quantize">Quantize only</option>
           </select>
         </label>
 
         <label className="field">
-          <span>Texture Format</span>
+          <span>Max WebP Texture Size</span>
           <select
-            value={textureFormat}
-            onChange={(e) => onTextureFormatChange(e.target.value)}
+            value={maxTextureSize}
+            onChange={(e) => onMaxTextureSizeChange(e.target.value)}
             disabled={isProcessing}
           >
-            <option value="webp">WebP</option>
-            <option value="auto">Auto / Keep</option>
+            <option value="2048">2048 px (default)</option>
+            <option value="1024">1024 px</option>
+            <option value="512">512 px</option>
           </select>
         </label>
       </div>

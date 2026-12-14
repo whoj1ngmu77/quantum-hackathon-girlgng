@@ -22,23 +22,24 @@ export default function ResultsPanel({
     );
   }
 
-  const before = result.inspection?.before || {};
-  const after = result.inspection?.after || {};
+  const orig = result.original || {};
+  const opt = result.optimized || {};
+  const reductionPct = result.reduction_pct ?? 0;
 
   return (
     <section className="card">
       <div className="viewer-header">
         <h2>3. Original vs. Optimised Comparison</h2>
         <span className="badge">
-          {result.reduction_percent >= 0
-            ? `-${result.reduction_percent}% size`
-            : `+${Math.abs(result.reduction_percent)}% size`}
+          {reductionPct >= 0
+            ? `-${reductionPct}% size`
+            : `+${Math.abs(reductionPct)}% size`}
         </span>
       </div>
 
       {result.isDemoMock && (
         <p className="status-warn">
-          Demo preview mode (backend offline — sample comparison shown; start FastAPI on port 8000 for live compression).
+          Offline UI preview mode — start or wake backend for real measurements.
         </p>
       )}
 
@@ -54,7 +55,7 @@ export default function ResultsPanel({
           type="button"
           className={`toggle-btn ${activeView === "optimised" ? "toggle-active" : ""}`}
           onClick={() => onSwitchView("optimised")}
-          disabled={!result.optimised_url}
+          disabled={!opt.url}
         >
           View Optimised
         </button>
@@ -72,23 +73,23 @@ export default function ResultsPanel({
           <tbody>
             <tr>
               <td>File size</td>
-              <td>{formatBytes(result.original_bytes)}</td>
-              <td><strong>{formatBytes(result.optimised_bytes)}</strong></td>
+              <td>{formatBytes(orig.bytes)}</td>
+              <td><strong>{formatBytes(opt.bytes)}</strong></td>
             </tr>
             <tr>
               <td>Triangles</td>
-              <td>{before.triangle_count?.toLocaleString() ?? "—"}</td>
-              <td>{after.triangle_count?.toLocaleString() ?? "—"}</td>
+              <td>{orig.triangles?.toLocaleString() ?? "—"}</td>
+              <td>{opt.triangles?.toLocaleString() ?? "—"}</td>
             </tr>
             <tr>
               <td>Vertices</td>
-              <td>{before.vertex_count?.toLocaleString() ?? "—"}</td>
-              <td>{after.vertex_count?.toLocaleString() ?? "—"}</td>
+              <td>{orig.vertices?.toLocaleString() ?? "—"}</td>
+              <td>{opt.vertices?.toLocaleString() ?? "—"}</td>
             </tr>
             <tr>
               <td>Textures</td>
-              <td>{before.texture_count ?? "—"}</td>
-              <td>{after.texture_count ?? "—"}</td>
+              <td>{orig.textures ?? "—"}</td>
+              <td>{opt.textures ?? "—"}</td>
             </tr>
             <tr>
               <td>Viewer load time</td>
@@ -101,24 +102,26 @@ export default function ResultsPanel({
 
       <div className="delivery-box">
         <div className="muted">
-          Processing time: <strong>{result.processing_time_ms} ms</strong> • Storage mode:{" "}
-          <strong>{result.storage_mode}</strong>
+          Processing time: <strong>{result.processing_ms} ms</strong> • Codec:{" "}
+          <strong>{result.compression}</strong> • Storage:{" "}
+          <strong>{result.storage}</strong>
         </div>
 
-        {result.optimised_url && (
+        {opt.url && (
           <div className="url-row">
             <span className="muted">Shareable URL: </span>
-            <a href={result.optimised_url} target="_blank" rel="noreferrer">
-              {result.optimised_url}
+            <a href={opt.url} target="_blank" rel="noreferrer">
+              {opt.url}
             </a>
           </div>
         )}
 
-        {result.limitation && (
-          <p className="status-warn" style={{ marginBottom: 0 }}>
-            Note: {result.limitation}
-          </p>
-        )}
+        {Array.isArray(result.warnings) &&
+          result.warnings.map((warning, idx) => (
+            <p key={idx} className="status-warn" style={{ marginBottom: 0 }}>
+              Note: {warning}
+            </p>
+          ))}
       </div>
     </section>
   );
