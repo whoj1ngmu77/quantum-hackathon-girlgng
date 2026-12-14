@@ -6,11 +6,13 @@ import {
   KHRDracoMeshCompression,
 } from '@gltf-transform/extensions';
 import {
+  cloneDocument,
   compressTexture,
   dedup,
   draco,
   meshopt,
   prune,
+  quantize,
   simplify,
   weld,
 } from '@gltf-transform/functions';
@@ -313,5 +315,150 @@ export async function optimise(inputBuffer, options = {}) {
     compression,
     processing_ms,
     warnings: mergedWarnings,
+  };
+}
+
+/**
+ * Measures real geometry and texture byte costs for a single Mesh within a Document.
+ */
+function measureMeshStats(doc, mesh) {
+  const graph = doc.getGraph();
+  const accessors = new Set();
+  const materials = new Set();
+  const textures = new Set();
+  let triangles = 0;
+  let vertices = 0;
+
+  for (const prim of mesh.listPrimitives()) {
+    const pos = prim.getAttribute('POSITION');
+    if (pos) {
+      vertices += pos.getCount();
+    }
+    const { triangles: primTris } = countPrimitiveTriangles(prim);
+    triangles += primTris;
+
+    const indices = prim.getIndices();
+    if (indices) accessors.add(indices);
+    for (const attr of prim.listAttributes()) {
+      accessors.add(attr);
+    }
+    for (const target of prim.listTargets()) {
+      for (const attr of target.listAttributes()) {
+        accessors.add(attr);
+      }
+    }
+
+    const mat = prim.getMaterial();
+    if (mat) materials.add(mat);
+  }
+
+  for (const mat of materials) {
+    for (const child of graph.listChildren(mat)) {
+      if (child.propertyType === 'Texture') {
+        textures.add(child);
+      }
+    }
+  }
+
+  let geometry_bytes = 0;
+  for (const acc of accessors) {
+    const arr = acc.getArray();
+    if (arr) geometry_bytes += arr.byteLength;
+  }
+
+  let texture_bytes = 0;
+  for (const tex of textures) {
+    const img = tex.getImage();
+    if (img) texture_bytes += img.byteLength;
+  }
+
+  return {
+    primitives: mesh.listPrimitives().length,
+    triangles,
+    vertices,
+    geometry_bytes,
+    texture_bytes,
+    total_bytes: geometry_bytes + texture_bytes,
+  };
+}
+
+/**
+ * Measures per-mesh high-detail and low-detail byte sizes from a real GLB file
+ * for the QAOA bandwidth-allocation module.
+ *
+ * @param {Buffer|Uint8Array} inputBuffer
+ * @param {{ lowTextureSize?: number, simplifyRatio?: number, simplifyError?: number }} [options]
+ */
+export async function measureComponents(inputBuffer, options = {}) {
+  const bytes = inputBuffer instanceof Uint8Array ? inputBuffer : new Uint8Array(inputBuffer);
+  if (!isValidGlbBuffer(bytes)) {
+    throw new Error('Invalid GLB file: missing glTF binary magic header');
+  }
+
+  const lowTextureSize =
+    Number.isFinite(Number(options.lowTextureSize)) && Number(options.lowTextureSize) > 0
+      ? Math.floor(Number(options.lowTextureSize))
+      : 512;
+  const simplifyRatio =
+    Number.isFinite(Number(options.simplifyRatio)) &&
+    Number(options.simplifyRatio) > 0 &&
+    Number(options.simplifyRatio) <= 1
+      ? Number(options.simplifyRatio)
+      : 0.5;
+  const simplifyError =
+    Number.isFinite(Number(options.simplifyError)) && Number(options.simplifyError) >= 0
+      ? Number(options.simplifyError)
+      : 0.01;
+
+  const startMs = performance.now();
+  const io = await getIO();
+  const highDoc = await io.readBinary(bytes);
+  const lowDoc = cloneDocument(highDoc);
+  const warnings = [];
+
+  await lowDoc.transform(
+    weld(),
+    simplify({
+      simplifier: MeshoptSimplifier,
+      ratio: simplifyRatio,
+      error: simplifyError,
+    }),
+    quantize()
+  );
+  await compressTexturesSafely(lowDoc, lowTextureSize, warnings);
+
+  const highMeshes = highDoc.getRoot().listMeshes();
+  const lowMeshes = lowDoc.getRoot().listMeshes();
+
+  const components = highMeshes.map((mesh, index) => {
+    const highStats = measureMeshStats(highDoc, mesh);
+    const lowMesh = lowMeshes[index];
+    const lowStats = lowMesh ? measureMeshStats(lowDoc, lowMesh) : highStats;
+
+    return {
+      index,
+      name: mesh.getName() || `mesh_${index}`,
+      primitives: highStats.primitives,
+      triangles: highStats.triangles,
+      vertices: highStats.vertices,
+      geometry_bytes: highStats.geometry_bytes,
+      texture_bytes: highStats.texture_bytes,
+      high_detail_bytes: highStats.total_bytes,
+      low_triangles: lowStats.triangles,
+      low_vertices: lowStats.vertices,
+      low_geometry_bytes: lowStats.geometry_bytes,
+      low_texture_bytes: lowStats.texture_bytes,
+      low_detail_bytes: lowStats.total_bytes,
+    };
+  });
+
+  return {
+    total_bytes: bytes.byteLength,
+    component_count: components.length,
+    low_texture_size: lowTextureSize,
+    simplify_ratio: simplifyRatio,
+    processing_ms: Math.round(performance.now() - startMs),
+    components,
+    warnings: [...new Set(warnings)],
   };
 }

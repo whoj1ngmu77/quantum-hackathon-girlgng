@@ -5,18 +5,11 @@ import express from 'express';
 import cors from 'cors';
 import multer from 'multer';
 import assetsRouter from './routes/assets.mjs';
+import { STORAGE_DIR, getStorageMode } from './storage.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
-export function getStorageMode() {
-  const configured = Boolean(
-    process.env.SUPABASE_URL?.trim() &&
-      process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() &&
-      process.env.SUPABASE_BUCKET?.trim()
-  );
-  return configured ? 'supabase' : 'local';
-}
+export { getStorageMode };
 
 export function createCorsOptions() {
   const configuredOrigin = process.env.FRONTEND_ORIGIN?.trim();
@@ -51,10 +44,26 @@ export function createCorsOptions() {
 export function createApp() {
   const app = express();
 
+  app.set('trust proxy', 1);
   app.use(cors(createCorsOptions()));
   app.use(express.json());
 
+  app.use(
+    '/files',
+    express.static(STORAGE_DIR, {
+      setHeaders(res, filePath) {
+        if (filePath.endsWith('.glb')) {
+          res.setHeader('Content-Type', 'model/gltf-binary');
+        }
+      },
+    })
+  );
+
   app.use('/api', assetsRouter);
+
+  app.use((_req, res) => {
+    res.status(404).json({ error: 'Not found' });
+  });
 
   app.use((err, _req, res, _next) => {
     if (err instanceof multer.MulterError) {
