@@ -61,16 +61,14 @@ export default function UploadPanel({
           hidden
           onChange={(e) => handleFiles(e.target.files)}
         />
+        <span className="browse-pill">Choose .glb / .gltf File</span>
         {selectedFile ? (
           <div>
             <strong>{selectedFile.name}</strong>
             <div className="muted">Original size: {formatBytes(selectedFile.size)}</div>
           </div>
         ) : (
-          <div>
-            <strong>Click to choose a .glb / .gltf file</strong>
-            <div className="muted">or drag and drop it here</div>
-          </div>
+          <div className="muted">or drag and drop a model file here</div>
         )}
       </div>
 

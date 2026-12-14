@@ -1,5 +1,6 @@
 ﻿import { useEffect, useState } from "react";
 import UploadPanel from "./components/UploadPanel";
+import ModelViewer from "./components/ModelViewer";
 import "./App.css";
 
 export default function App() {
@@ -26,7 +27,7 @@ export default function App() {
     setSelectedFile(file);
     setLocalUrl(file ? URL.createObjectURL(file) : "");
     setError("");
-    setStatusMessage(file ? `Loaded "${file.name}" locally. Ready to process.` : "");
+    setStatusMessage(file ? `Loaded "${file.name}" in Three.js viewer.` : "");
   };
 
   const handleProcess = () => {
@@ -65,14 +66,10 @@ export default function App() {
         </div>
 
         <div className="right-col">
-          <section className="card viewer-placeholder">
-            <h2>2. 3D Model Viewer</h2>
-            <p className="muted">
-              {localUrl
-                ? `Model ready for Three.js preview: ${selectedFile?.name}`
-                : "Upload a .glb/.gltf file to preview it here (Three.js viewer coming in Step 3)."}
-            </p>
-          </section>
+          <ModelViewer
+            modelUrl={localUrl}
+            label={selectedFile ? `Local: ${selectedFile.name}` : ""}
+          />
         </div>
       </main>
     </div>
